@@ -21,6 +21,7 @@ import { CredentialIssuanceFailure } from "../../machine/credential/failure";
 import { IssuanceFailure } from "../../machine/eid/failure";
 import { RemoteFailure } from "../../presentation/remote/machine/failure.ts";
 import { ItwFailure } from "../utils/ItwFailureTypes.ts";
+import { getNativeErrorCode } from "../utils/itwFailureUtils";
 import {
   useItwZendeskSupport,
   ZendeskSubcategoryValue
@@ -65,7 +66,7 @@ const extractErrorCode = (failure: Props["failure"]) => {
     return rawError.code;
   }
   if (rawError instanceof Error) {
-    return rawError.message;
+    return getNativeErrorCode(rawError);
   }
   return failure.type;
 };

@@ -1441,7 +1441,7 @@ exports[`ItwIssuanceEidFailureScreen renders the dedicated integrity error copy 
                                 </View>
                                 <View
                                   accessibilityHint="copia negli appunti"
-                                  accessibilityLabel="Codice errore; UNSUPPORTED_DEVICE"
+                                  accessibilityLabel="Codice errore; UNSUPPORTED_SERVICE"
                                   accessibilityRole="button"
                                   accessibilityState={
                                     {
@@ -1608,7 +1608,7 @@ exports[`ItwIssuanceEidFailureScreen renders the dedicated integrity error copy 
                                             ]
                                           }
                                         >
-                                          UNSUPPORTED_DEVICE
+                                          UNSUPPORTED_SERVICE
                                         </Text>
                                       </View>
                                       <RNSVGSvgView
@@ -3053,7 +3053,7 @@ exports[`ItwIssuanceEidFailureScreen renders the dedicated integrity error copy 
                                 </View>
                                 <View
                                   accessibilityHint="copia negli appunti"
-                                  accessibilityLabel="Codice errore; UNSUPPORTED_DEVICE"
+                                  accessibilityLabel="Codice errore; UNSUPPORTED_SERVICE"
                                   accessibilityRole="button"
                                   accessibilityState={
                                     {
@@ -3220,7 +3220,7 @@ exports[`ItwIssuanceEidFailureScreen renders the dedicated integrity error copy 
                                             ]
                                           }
                                         >
-                                          UNSUPPORTED_DEVICE
+                                          UNSUPPORTED_SERVICE
                                         </Text>
                                       </View>
                                       <RNSVGSvgView

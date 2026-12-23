@@ -4,7 +4,7 @@ import {
   getPublicKeyFixed,
   sign
 } from "@io-app/expo-crypto";
-import { getAttestation as getAttestationIntegrity } from "@pagopa/io-react-native-integrity";
+import { getAttestation as getAttestationIntegrity } from "@io-app/expo-integrity";
 import { thumbprint } from "@pagopa/io-react-native-jwt";
 import {
   type KeyAttestation,

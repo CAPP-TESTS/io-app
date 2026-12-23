@@ -6,7 +6,7 @@ import {
   getHardwareAttestationCapabilities,
   prepareIntegrityToken,
   requestIntegrityToken
-} from "@pagopa/io-react-native-integrity";
+} from "@io-app/expo-integrity";
 import { CBOR } from "@pagopa/io-react-native-iso18013";
 import { Platform } from "react-native";
 import sha from "sha.js";
@@ -18,7 +18,7 @@ import {
   getIntegrityContext
 } from "../itwIntegrityUtils";
 
-jest.mock("@pagopa/io-react-native-integrity", () => ({
+jest.mock("@io-app/expo-integrity", () => ({
   generateHardwareKey: jest.fn(),
   generateHardwareSignatureWithAssertion: jest.fn(),
   getAttestation: jest.fn(),

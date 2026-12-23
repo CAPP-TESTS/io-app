@@ -1,4 +1,4 @@
-import { IntegrityError } from "@pagopa/io-react-native-integrity";
+import { IntegrityError } from "@io-app/expo-integrity";
 import { Errors } from "@pagopa/io-react-native-wallet";
 import { fireEvent } from "@testing-library/react-native";
 import I18n from "i18next";
@@ -140,10 +140,9 @@ describe("ItwIssuanceEidFailureScreen", () => {
       const component = renderComponent(
         {
           type: IssuanceFailureType.UNSUPPORTED_DEVICE,
-          reason: {
-            message: "UNSUPPORTED_SERVICE",
-            userInfo: {}
-          } as IntegrityError
+          reason: Object.assign(new Error("UNSUPPORTED_SERVICE"), {
+            code: "UNSUPPORTED_SERVICE"
+          }) as IntegrityError
         },
         level
       );

@@ -1,5 +1,5 @@
 import { ListItemHeader, ListItemNav } from "@io-app/design-system";
-import { IntegrityError } from "@pagopa/io-react-native-integrity";
+import { IntegrityError } from "@io-app/expo-integrity";
 import I18n from "i18next";
 import { useCallback } from "react";
 import { Alert, View } from "react-native";
@@ -47,12 +47,12 @@ export const ItwPidIssuanceSection = () => {
   );
 
   const simulateHardwareKeyInvalidError = useCallback(() => {
-    const fakeError = Object.assign(new Error("GENERATION_ASSERTION_FAILED"), {
-      userInfo: {
-        error:
-          "Impossibile completare l'operazione. (Errore com.apple.devicecheck.error 3)."
-      }
-    }) as unknown as IntegrityError;
+    const fakeError = Object.assign(
+      new Error(
+        "Unable to generate the App Attest assertion: Impossibile completare l'operazione. (Errore com.apple.devicecheck.error 3)."
+      ),
+      { code: "GENERATION_ASSERTION_FAILED" }
+    ) as IntegrityError;
 
     machineRef.send({
       type: "simulate-failure",

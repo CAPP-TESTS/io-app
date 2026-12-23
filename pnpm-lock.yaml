@@ -398,6 +398,9 @@ importers:
       '@io-app/expo-http-client':
         specifier: workspace:*
         version: link:../../libs/expo-http-client
+      '@io-app/expo-integrity':
+        specifier: workspace:@pagopa/expo-integrity@*
+        version: link:../../libs/expo-integrity
       '@io-app/expo-navigation-bar-manager':
         specifier: workspace:*
         version: link:../../libs/expo-navigation-bar-manager
@@ -422,9 +425,6 @@ importers:
       '@pagopa/io-react-native-crypto':
         specifier: workspace:@pagopa/expo-crypto@*
         version: link:../../libs/expo-crypto
-      '@pagopa/io-react-native-integrity':
-        specifier: 1.1.0
-        version: 1.1.0(react-native@0.83.10(@babel/core@7.29.7(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.83.10(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.16)(react@19.2.0)(supports-color@8.1.1))(react@19.2.0)
       '@pagopa/io-react-native-iso18013':
         specifier: 0.9.1
         version: 0.9.1(react-native@0.83.10(@babel/core@7.29.7(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.83.10(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.16)(react@19.2.0)(supports-color@8.1.1))(react@19.2.0)
@@ -3927,12 +3927,6 @@ packages:
 
   '@pagopa/io-pagopa-commons@3.1.0':
     resolution: {integrity: sha512-66J209evyHvIoI0d5MCMhWQSQhfX6gLhSm1em+ZfJKZXQEsqTJO+bzkNsDeX9svpRHgGn+Dk3kfvp96ofCb1ag==}
-
-  '@pagopa/io-react-native-integrity@1.1.0':
-    resolution: {integrity: sha512-OjG2zR8yD3N+eby0go1JOCqUz6395ZEh/tm8tq6LDqsGg6dUQaZff/bUpWa4KX0VCx1pFK1UbnaDgHrrK3kZcQ==}
-    peerDependencies:
-      react: '*'
-      react-native: '*'
 
   '@pagopa/io-react-native-iso18013@0.9.1':
     resolution: {integrity: sha512-yiiSSRJA4Inf5cBPq9/wMNYsonn6dttsgZNBboIbcZqSKbjovoN8ItNRV7BE5T7ja6/YhNfEUwA4vkrNL/5TIg==}
@@ -16543,11 +16537,6 @@ snapshots:
     transitivePeerDependencies:
       - encoding
       - supports-color
-
-  '@pagopa/io-react-native-integrity@1.1.0(react-native@0.83.10(@babel/core@7.29.7(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.83.10(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.16)(react@19.2.0)(supports-color@8.1.1))(react@19.2.0)':
-    dependencies:
-      react: 19.2.0
-      react-native: 0.83.10(@babel/core@7.29.7(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.83.10(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.16)(react@19.2.0)(supports-color@8.1.1)
 
   '@pagopa/io-react-native-iso18013@0.9.1(react-native@0.83.10(@babel/core@7.29.7(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.83.10(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.16)(react@19.2.0)(supports-color@8.1.1))(react@19.2.0)':
     dependencies:

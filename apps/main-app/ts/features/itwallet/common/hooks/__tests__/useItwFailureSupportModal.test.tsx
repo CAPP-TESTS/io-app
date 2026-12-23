@@ -117,6 +117,26 @@ describe("useItwFailureSupportModal", () => {
     expect(getByLabelText(expectedLabel)).toBeTruthy();
     expect(getByA11yHint(I18n.t("clipboard.copyIntoClipboard"))).toBeTruthy();
   });
+  it("renders the code of an integrity error instead of its description", () => {
+    const { getByLabelText } = renderHook({
+      supportChatEnabled: false,
+      zendeskSubcategory: ZendeskSubcategoryValue.IT_WALLET_AGGIUNTA_DOCUMENTI,
+      failure: {
+        type: IssuanceFailureType.UNSUPPORTED_DEVICE,
+        reason: Object.assign(
+          new Error("The App Attest service is not supported on this device"),
+          { code: "UNSUPPORTED_SERVICE" }
+        )
+      } as IssuanceFailure
+    });
+
+    expect(
+      getByLabelText(
+        `${I18n.t("features.itWallet.support.errorCode")}; UNSUPPORTED_SERVICE`
+      )
+    ).toBeTruthy();
+  });
+
   it("renders the help center button when a supportLink is provided", () => {
     const { queryByTestId } = renderHook({
       supportChatEnabled: false,

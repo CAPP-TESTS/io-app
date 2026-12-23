@@ -9,6 +9,19 @@ jest.mock("@io-app/expo-crypto", () => ({
   verifyCertificateChain: jest.fn()
 }));
 
+jest.mock("@io-app/expo-integrity", () => ({
+  generateHardwareKey: jest.fn(),
+  generateHardwareSignatureWithAssertion: jest.fn(),
+  getAttestation: jest.fn(),
+  getAttestationAssertion: jest.fn(),
+  getHardwareAttestationCapabilities: jest.fn(),
+  isAttestationServiceAvailable: jest.fn(),
+  isIntegrityError: jest.fn(),
+  isPlayServicesAvailable: jest.fn(),
+  prepareIntegrityToken: jest.fn(),
+  requestIntegrityToken: jest.fn()
+}));
+
 /* eslint-disable @typescript-eslint/no-var-requires */
 /* globals jest, require, global */
 /** Set up of the testing environment */

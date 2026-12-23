@@ -3,22 +3,26 @@ import { Errors } from "@pagopa/io-react-native-wallet";
 import {
   isAnprPid404Failure,
   isAssertionGenerationError,
+  isLocalIntegrityError,
   isMrtdTaxIdCodeMismatchFailure
 } from "../itwFailureUtils";
 
+const integrityError = (code: string) =>
+  Object.assign(new Error(`${code} description`), { code });
+
 describe("isAssertionGenerationError", () => {
-  it("returns true for GENERATION_ASSERTION_FAILED errors", () => {
+  it("returns true for GENERATION_ASSERTION_FAILED integrity errors", () => {
     expect(
-      isAssertionGenerationError(new Error("GENERATION_ASSERTION_FAILED"))
+      isAssertionGenerationError(integrityError("GENERATION_ASSERTION_FAILED"))
     ).toBe(true);
   });
 
-  it("returns false for other Error messages", () => {
-    expect(isAssertionGenerationError(new Error("GENERATION_KEY_FAILED"))).toBe(
-      false
-    );
+  it("returns false for other integrity error codes", () => {
     expect(
-      isAssertionGenerationError(new Error("REQUEST_ATTESTATION_FAILED"))
+      isAssertionGenerationError(integrityError("GENERATION_KEY_FAILED"))
+    ).toBe(false);
+    expect(
+      isAssertionGenerationError(integrityError("REQUEST_ATTESTATION_FAILED"))
     ).toBe(false);
     expect(isAssertionGenerationError(new Error("UNEXPECTED"))).toBe(false);
   });
@@ -30,6 +34,31 @@ describe("isAssertionGenerationError", () => {
     expect(isAssertionGenerationError(null)).toBe(false);
     expect(isAssertionGenerationError(undefined)).toBe(false);
     expect(isAssertionGenerationError(42)).toBe(false);
+  });
+});
+
+describe("isLocalIntegrityError", () => {
+  test.each([
+    { name: "integrity code", error: integrityError("PREPARE_FAILED") },
+    { name: "integrity code", error: integrityError("UNSUPPORTED_SERVICE") },
+    { name: "crypto code as message", error: new Error("UNSUPPORTED_DEVICE") },
+    {
+      name: "crypto code as message",
+      error: new Error("WRONG_KEY_CONFIGURATION")
+    }
+  ])("returns true for a local error with $name", ({ error }) => {
+    expect(isLocalIntegrityError(error)).toBe(true);
+  });
+
+  test.each([
+    {
+      name: "other integrity code",
+      error: integrityError("REQUEST_TOKEN_FAILED")
+    },
+    { name: "unknown message", error: new Error("UNEXPECTED") },
+    { name: "non-Error value", error: "PREPARE_FAILED" }
+  ])("returns false for $name", ({ error }) => {
+    expect(isLocalIntegrityError(error)).toBe(false);
   });
 });
 

@@ -1,8 +1,5 @@
 import { CryptoErrorCodes } from "@io-app/expo-crypto";
-import {
-  IntegrityError,
-  IntegrityErrorCodes
-} from "@pagopa/io-react-native-integrity";
+import { IntegrityError, IntegrityErrorCodes } from "@io-app/expo-integrity";
 import { Errors, Trust } from "@pagopa/io-react-native-wallet";
 import { z } from "zod";
 
@@ -34,7 +31,6 @@ export const isFederationError = (
 const localIntegrityErrors: Array<CryptoErrorCodes | IntegrityErrorCodes> = [
   "REQUEST_ATTESTATION_FAILED",
   "UNSUPPORTED_DEVICE",
-  "UNSUPPORTED_IOS_VERSION",
   "UNSUPPORTED_SERVICE",
   "WRONG_KEY_CONFIGURATION",
   "API_LEVEL_NOT_SUPPORTED",
@@ -43,9 +39,17 @@ const localIntegrityErrors: Array<CryptoErrorCodes | IntegrityErrorCodes> = [
   "GENERATION_KEY_FAILED"
 ];
 
+/**
+ * Returns the code of an error rejected by a native module:
+ * `@io-app/expo-integrity` exposes it in `code`, while `@io-app/expo-crypto`
+ * uses it as `message`.
+ */
+export const getNativeErrorCode = (e: Error): string =>
+  "code" in e && typeof e.code === "string" ? e.code : e.message;
+
 export const isLocalIntegrityError = (e: unknown): e is IntegrityError =>
   e instanceof Error &&
-  localIntegrityErrors.includes(e.message as IntegrityErrorCodes);
+  localIntegrityErrors.includes(getNativeErrorCode(e) as IntegrityErrorCodes);
 
 /**
  * Guard used to check if the error is a `GENERATION_ASSERTION_FAILED` error.
@@ -54,7 +58,7 @@ export const isLocalIntegrityError = (e: unknown): e is IntegrityError =>
  * restore or app reinstall.
  */
 export const isAssertionGenerationError = (e: unknown): e is IntegrityError =>
-  e instanceof Error && e.message === "GENERATION_ASSERTION_FAILED";
+  e instanceof Error && getNativeErrorCode(e) === "GENERATION_ASSERTION_FAILED";
 
 const anprPid404Failure = z.object({
   code: z.literal(Errors.IssuerResponseErrorCodes.CredentialInvalidStatus),
