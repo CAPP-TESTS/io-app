@@ -8,11 +8,11 @@ import {
   requestIntegrityToken
 } from "@pagopa/io-react-native-integrity";
 import { CBOR } from "@pagopa/io-react-native-iso18013";
-import { addPadding } from "@pagopa/io-react-native-jwt";
 import { Platform } from "react-native";
 import sha from "sha.js";
 
 import { Env } from "../environment";
+import { addPadding } from "../itwBase64Utils";
 import {
   ensureIntegrityServiceIsReady,
   getIntegrityContext
